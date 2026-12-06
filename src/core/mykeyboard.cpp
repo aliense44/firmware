@@ -601,6 +601,8 @@ String generalKeyboard(
             tft.setCursor(0, 0);
             tft.setTextColor(getComplementaryColor2(bruceConfig.bgColor), bruceConfig.bgColor);
             tft.setTextSize(FM);
+            // Detect Caps Lock change to redraw all keyboard keys.
+            const bool capsChanged = caps != last_caps;
 
             // Draw the top row buttons_strings
             if (y < 0 || old_y < 0 || caps != last_caps || direction != last_dir) {
@@ -780,6 +782,16 @@ String generalKeyboard(
             tft.setTextSize(FM);
 
             // Draw the actual keyboard
+            if (capsChanged) {
+                tft.fillRect(
+                    0,
+                    keyboard_start_y,
+                    tftWidth,
+                    KeyboardHeight * key_height,
+                    bruceConfig.bgColor
+                );
+            }
+
             for (int i = 0; i < KeyboardHeight; i++) {
                 for (int j = 0; j < KeyboardWidth; j++) {
                     // key coordinates
